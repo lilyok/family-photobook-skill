@@ -1,0 +1,4 @@
+interface:
+  display_name: "Family Photobook"
+  short_description: "Design family quote books and find local print delivery"
+  default_prompt: "Use $family-photobook to turn my notes and photos into a gift book and compare printers that deliver to my city."
