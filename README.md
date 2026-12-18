@@ -1,8 +1,24 @@
 # Family Photobook for Codex
 
-Turn a folder of photos and a running list of things a child said into a book grandparents can read. Keep the original words, pair each story with photos from the same period and compare printers that deliver to the recipient's city.
+Turn dated notes and photos into a travel diary, a family yearbook or a collection of conversations. A single line about a day out is enough. Give each memory a date or a month, and Codex can match photos, design pages and find printers that deliver to your city.
 
-**[Read the skill](skills/family-photobook/SKILL.md) · [See the print checklist](skills/family-photobook/printing.md) · [Try the date helper](#try-the-date-helper)**
+**[Install](#install) · [Start a book](#start-a-book) · [Read the skill](skills/family-photobook/SKILL.md) · [Print checklist](skills/family-photobook/printing.md) · [Date helper](#try-the-date-helper)**
+
+## Sample layouts
+
+Each mockup pairs a cover with one inside page. The artwork is AI-generated and the entries are fictional. The same entries appear in the [sample notes](#start-a-book) below.
+
+### By the Sea · Travel diary
+
+A full-bleed cover and a single photograph give a two-sentence memory a whole page.
+
+![By the Sea cover with a striped parasol beside a page dated 14 July 2025 showing two sandcastles and a short note about the tide.](by-the-sea.jpg)
+
+### After the Curtain · Days out
+
+An illustrated cover introduces the puppet that appears on the theatre page. The date, title and journal entry sit below the stage photograph.
+
+![After the Curtain cover with a rabbit marionette beside a page dated 8 March 2025 about a puppet show.](after-the-curtain.jpg)
 
 ## Install
 
@@ -30,29 +46,44 @@ Open the project in Codex and type `$family-photobook`. If it does not appear, r
 
 ## Start a book
 
-Put your notes and photos in a **private working folder**. Give Codex the paths, speaker key and any exclusions. A birth date is useful for exact ages. Keep the original language even when the instructions are in English.
+Put `notes.txt` and a `photos/` folder in a **private project**. Write in the language you want to keep. A heading can cover several entries. Leave a blank line between separate memories.
 
 ```text
-$family-photobook Use notes.txt and photos/ to design an A4 portrait gift.
-M means Max and P means Pat. Max was born on 12 June 2023.
-A heading applies to every following exchange until the next heading.
-Show six low-resolution options, each with a cover and the same inner page.
-Emphasize Max's words and separate conversations. Wait for my selection.
+8 March 2025
+The rabbit lost an ear during the bow. We clapped until it came back.
+
+14 July 2025
+We built two castles before lunch. By sunset the sea had taken one back.
+
+August 2025
+Took the ferry to the island for the first time.
+
+Picked blackberries on the walk home.
 ```
 
-For example, a short notes file could contain two separate exchanges under one heading.
+The two August notes share a month. Their exact days can stay unknown. Try this prompt to turn a file like this into a book.
+
+```text
+$family-photobook Use notes.txt and photos/ to make an A4 portrait yearbook.
+Keep my wording. Group the entries by month and choose one or two photos
+close to each event. Show six design options at low resolution, each with
+a cover and the same inside page. Wait for me to choose.
+```
+
+### Mix notes and conversations
+
+You can also include quotes or dialogue alongside ordinary notes.
 
 ```text
 June 2025
-P: Where does the sun go at night?
-M: To charge.
+The first rainy walk in the new boots.
 
 M: My boots are thirsty.
 P: How can you tell?
 M: They keep finding puddles.
 ```
 
-A good proof keeps both conversations separate, expands the names and says “Max turned two on June 12” or simply “June 2025”. The exact days of these conversations are unknown.
+For this example, add “M means Max and P means Pat. Emphasize Max's words.” The opening sentence stays a journal entry. Include a birth date only if you want ages in the book.
 
 ### Make several gifts
 
@@ -73,18 +104,22 @@ You can start at any stage. Codex needs access to your chosen files and a suitab
 The optional [Python helper](skills/family-photobook/timeline.py) runs offline with Python 3.9+ and no extra packages. Run this from the repository root.
 
 ```sh
-python3 skills/family-photobook/timeline.py 2025-06 --birth 2023-06-12
+python3 skills/family-photobook/timeline.py 2025-06
 ```
 
-The result spans **23 to 24 completed months**. An exact story date such as `2025-06-11` gives 23. For a birthday on a missing calendar day, the helper uses the last day of that month.
+Use the month alone to rank pictures with `--photos`. To add ages, include `--birth 2023-06-12`. With that birth date, June spans **23 to 24 completed months**. An exact story date such as `2025-06-11` gives 23. For a birthday on a missing calendar day, the helper uses the last day of that month.
 
-To rank photos, add `--photos /path/to/index.csv --limit 8`. Use a UTF-8 CSV like this fictional example.
+Save this fictional example as a UTF-8 file called `index.csv` to try photo matching.
 
 ```csv
 file,date
 photos/puddle.jpg,2025-06-09
 photos/sunset.jpg,2025-07-01
 photos/unknown.jpg,
+```
+
+```sh
+python3 skills/family-photobook/timeline.py 2025-06 --photos index.csv --limit 8
 ```
 
 Photos inside the month tie at zero days. July 1 is one day away. Blank dates are counted and skipped. The helper reads the index only. Codex still needs to inspect the actual photos for relevance and print quality.
